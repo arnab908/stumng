@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h2>StduMng</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</li>
+                <li data-target="students"><i class="fa-solid fa-users"></i> Student List</li>
+                <li data-target="settings"><i class="fa-solid fa-gear"></i> Settings</li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header>
+                <div class="search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="global-search" placeholder="Search students by name or roll...">
+                </div>
+                <div class="user-controls">
+                    <button id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+                    <div class="profile-pic">Admin</div>
+                </div>
+            </header>
+
+            <section id="dashboard" class="page-section active-section">
+                <h2 class="section-title">Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <div class="stat-info">
+                            <h3>Total Students</h3>
+                            <h1 id="total-students">0</h1>
+                        </div>
+                        <i class="fa-solid fa-user-graduate stat-icon"></i>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-info">
+                            <h3>Average Marks</h3>
+                            <h1 id="avg-marks">0%</h1>
+                        </div>
+                        <i class="fa-solid fa-percent stat-icon"></i>
+                    </div>
+                </div>
+                <div class="chart-container glass">
+                    <canvas id="courseChart"></canvas>
+                </div>
+            </section>
+
+            <section id="students" class="page-section">
+                <div class="section-header">
+                    <h2 class="section-title">Student Directory</h2>
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> Export</button>
+                        <button class="btn btn-primary" id="open-modal-btn"><i class="fa-solid fa-plus"></i> Add Student</button>
+                    </div>
+                </div>
+                
+                <div class="table-container glass">
+                    <table id="student-table">
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Profile</th>
+                                <th>Name</th>
+                                <th>Course</th>
+                                <th>Marks (%)</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-list-body">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="settings" class="page-section">
+                <h2 class="section-title">Settings</h2>
+                <div class="glass" style="padding: 2rem;">
+                    <p>System settings and preferences can be configured here.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="student-modal" class="modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Student</h3>
+                <span class="close-btn">&times;</span>
+            </div>
+            <form id="student-form">
+                <input type="hidden" id="student-id">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Course/Class</label>
+                    <select id="course" required>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Business">Business</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Arts">Arts</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Marks (%)</label>
+                    <input type="number" id="marks" min="0" max="100" required>
+                </div>
+                <div class="form-group">
+                    <label>Attendance Status</label>
+                    <select id="status">
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Save Student</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Action successful!</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
